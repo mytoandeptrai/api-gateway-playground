@@ -1,4 +1,4 @@
-import { Logger, ValidationPipe } from '@nestjs/common';
+import { Logger, RequestMethod, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
@@ -29,7 +29,9 @@ async function bootstrap() {
   const corsOrigins = configService.get<string>('CORS_ORIGINS', '*').split(',');
 
   // Set global prefix for all routes
-  app.setGlobalPrefix(apiPrefix);
+  app.setGlobalPrefix(apiPrefix, {
+    exclude: [{ path: 'api/spin/{*path}', method: RequestMethod.ALL }],
+  });
 
   // Security middleware
   app.use(helmet());

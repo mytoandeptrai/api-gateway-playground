@@ -1,4 +1,4 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = { serverExternalPackages: ["autocannon"] };
 
 export default nextConfig;

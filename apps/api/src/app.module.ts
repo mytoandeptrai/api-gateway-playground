@@ -1,4 +1,9 @@
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import {
+  MiddlewareConsumer,
+  Module,
+  NestModule,
+  RequestMethod,
+} from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from '@/app.controller';
@@ -9,6 +14,7 @@ import { SharedRedisModule } from '@/shared/redis/shared-redis.module';
 import { CachingModule } from '@/shared/caching/caching.module';
 import { LoggingMiddleware } from '@/shared/middleware/logging.middleware';
 import { UsersModule } from '@/users/users.module';
+import { SpinModule } from '@/spin/spin.module';
 
 @Module({
   imports: [
@@ -49,6 +55,7 @@ import { UsersModule } from '@/users/users.module';
 
     // Features Modules
     UsersModule,
+    SpinModule,
   ],
   controllers: [AppController],
   providers: [AppService],
@@ -59,6 +66,9 @@ export class AppModule implements NestModule {
    * @param consumer - Middleware consumer to apply middleware
    */
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(LoggingMiddleware).forRoutes('*path');
+    consumer
+      .apply(LoggingMiddleware)
+      .exclude({ path: 'api/spin/{*path}', method: RequestMethod.ALL })
+      .forRoutes('*path');
   }
 }

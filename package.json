@@ -8,10 +8,13 @@
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
+    "benchmark:naive": "node scripts/benchmark/test-naive.js",
+    "benchmark:optimized": "node scripts/benchmark/test-optimized.js",
     "dev:services": "turbo run dev --filter=api-gateway --filter=auth-service --filter=order-service",
     "only-infra": "cd docker && docker compose up -d"
   },
   "devDependencies": {
+    "autocannon": "^8.0.0",
     "prettier": "^3.6.2",
     "turbo": "^2.5.8",
     "typescript": "5.8.3"
