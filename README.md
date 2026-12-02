@@ -331,6 +331,8 @@ pnpm --filter <app> test:cov      # Coverage report
 
 ## Documentation
 
+- [Spin concurrency benchmark](scripts/benchmark/README.md) — compare PostgreSQL row locks with a Kafka-backed single writer at `/benchmark`.
+
 Deep-dive documentation for each module is available in both English and Vietnamese:
 
 | Topic | English | Vietnamese |
