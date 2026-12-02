@@ -8,11 +8,15 @@ From the repository root, using Node 20 and pnpm 10.11.0:
 
 ```sh
 pnpm install
+cp apps/api/.env.example apps/api/.env.local   # then set SPIN_BENCHMARK_ENABLED=true
+cp apps/web/.env.example apps/web/.env.local   # then set SPIN_BENCHMARK_ENABLED=true
 docker compose -f docker/docker-compose.yml up -d postgres redis kafka
 pnpm --filter api build
-DB_DATABASE=api-gateway-db pnpm --filter api exec node ./node_modules/typeorm/cli.js -d dist/database/data-source.js migration:run
-DB_DATABASE=api-gateway-db PORT=3001 SPIN_BENCHMARK_ENABLED=true pnpm --filter api start:prod
+pnpm --filter api exec node ./node_modules/typeorm/cli.js -d dist/database/data-source.js migration:run
+pnpm --filter api start:prod
 ```
+
+The API and its migration CLI read `apps/api/.env.local`, then `apps/api/.env`. Next.js reads `apps/web/.env.local`. The CLI runners need no env file; set `SPIN_API_URL` only if the API is not on `http://127.0.0.1:3001`.
 
 This uses PostgreSQL on 1111, Redis on 1112, and Kafka KRaft on 1115. Run TypeORM against the compiled data source to avoid the existing `ts-node` workspace TypeScript resolution issue. If Kafka reports that its fresh bind mount is not writable, give the local `docker/volumes/kafka_data` directory to UID/GID 1000 (the image's `appuser`) and restart Kafka.
 
@@ -29,7 +33,7 @@ Or start the dashboard:
 
 ```sh
 pnpm --filter web build
-SPIN_BENCHMARK_ENABLED=true pnpm --filter web start --hostname 127.0.0.1
+pnpm --filter web start --hostname 127.0.0.1
 ```
 
 Open [http://127.0.0.1:3000/benchmark](http://127.0.0.1:3000/benchmark). The browser streams incremental metrics from the same Autocannon runner as the CLI. Benchmark APIs are disabled by default and intended for loopback use only, not a public deployment.
