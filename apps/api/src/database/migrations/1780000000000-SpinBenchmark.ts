@@ -16,6 +16,7 @@ export class SpinBenchmark1780000000000 implements MigrationInterface {
           { name: 'version', type: 'integer' },
         ],
       }),
+      true,
     );
     await queryRunner.createTable(
       new Table({
@@ -29,6 +30,7 @@ export class SpinBenchmark1780000000000 implements MigrationInterface {
           { name: 'version', type: 'integer' },
         ],
       }),
+      true,
     );
   }
 
